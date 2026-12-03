@@ -1,0 +1,23 @@
+name: Build Kora Voice AI APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Kora Voice AI verification
+        run: |
+          python -c "import actions, avatar, chat_copy, modes, voice; print('MODULES OK')"
+          python main.py
