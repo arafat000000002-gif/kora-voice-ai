@@ -17,7 +17,9 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run Kora Voice AI verification
+      - name: Organize modules and verify Kora Voice AI
         run: |
-          python -c "import actions, avatar, chat_copy, modes, voice; print('MODULES OK')"
+          mkdir -p modules
+          mv -n actions.py avatar.py chat_copy.py modes.py voice.py modules/ || true
+          python -c "import modules.actions, modules.avatar, modules.chat_copy, modules.modes, modules.voice; print('MODULES OK')"
           python main.py
